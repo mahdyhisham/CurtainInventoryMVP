@@ -1,0 +1,14 @@
+@model Product
+@{ ViewData["Title"] = "بيانات الصنف"; }
+<h1>@(Model.Id == 0 ? "إضافة صنف جديد" : "تعديل الصنف")</h1>
+<form method="post" enctype="multipart/form-data" class="form-card">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="validation"></span>
+    <label asp-for="Code"></label><input asp-for="Code" /><span asp-validation-for="Code" class="validation"></span>
+    <label asp-for="Category"></label><input asp-for="Category" /><span asp-validation-for="Category" class="validation"></span>
+    <label asp-for="Notes"></label><textarea asp-for="Notes"></textarea>
+    <label>الصورة المرجعية (JPG / PNG / WEBP)</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
+    @if (!string.IsNullOrEmpty(Model.ImagePath)) { <img class="preview" src="@Model.ImagePath" alt="صورة الصنف" /> }
+    <div class="actions"><button class="button primary" type="submit">حفظ</button><a class="button secondary" asp-action="Index">رجوع</a></div>
+</form>

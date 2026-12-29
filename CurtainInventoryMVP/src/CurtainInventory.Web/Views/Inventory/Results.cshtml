@@ -1,0 +1,30 @@
+@using System.Text.Json
+@{
+    ViewData["Title"] = "نتائج المطابقة";
+    var matches = JsonSerializer.Deserialize<List<MatchView>>(ViewBag.Matches as string ?? "[]") ?? new();
+}
+<h1>أقرب الأصناف للصورة</h1>
+@if (ViewBag.QueryImage is string q && !string.IsNullOrWhiteSpace(q)) { <img class="query-preview" src="@q" alt="صورة الجرد" /> }
+@if (!matches.Any()) { <div class="empty">لم يتم العثور على نتائج. راجع الصور المرجعية أو أضف الصنف يدوياً.</div> }
+<div class="match-list">
+@foreach (var m in matches) {
+    <article class="match-card">
+        <div><h3>@m.filename</h3><span class="code">كود: @m.product_code</span><p>درجة التشابه: @m.similarity.ToString("P1")</p></div>
+        <form asp-action="Confirm" method="post" class="confirm-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="code" value="@m.product_code" />
+            <input type="hidden" name="sourceImagePath" value="@ViewBag.QueryImage" />
+            <label>الكمية</label><input type="number" name="quantity" value="1" min="1" max="100000" />
+            <button class="button primary" type="submit">تأكيد وتسجيل</button>
+        </form>
+    </article>
+}
+</div>
+<a class="button secondary" asp-action="Index">جرد صورة أخرى</a>
+@functions {
+    public class MatchView {
+        public string filename { get; set; } = "";
+        public string product_code { get; set; } = "";
+        public double similarity { get; set; }
+    }
+}

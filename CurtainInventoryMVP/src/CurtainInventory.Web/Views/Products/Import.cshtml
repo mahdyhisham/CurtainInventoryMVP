@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "استيراد كتالوج"; }
+<h1>استيراد الكتالوج من Excel</h1>
+<form method="post" enctype="multipart/form-data" class="form-card">
+    @Html.AntiForgeryToken()
+    <p>اختَر ملف XLSX الذي يحتوي الأعمدة: اسم الصنف، كود الصنف، الملاحظات، والصور داخل الصفوف.</p>
+    <label for="workbook">ملف كتالوج Excel</label>
+    <input id="workbook" type="file" name="workbook" accept=".xlsx,.xlsm" required />
+    <div class="actions">
+        <button class="button primary" type="submit">استيراد كل الأصناف دفعة واحدة</button>
+        <a class="button secondary" asp-action="Index">رجوع</a>
+    </div>
+</form>

@@ -1,0 +1,21 @@
+@{ ViewData["Title"] = "الجرد بالصور"; }
+<section class="upload-panel">
+    <div class="eyebrow">IMAGE MATCHING</div>
+    <h1>ابحث عن الصنف بالصورة</h1>
+    <p>ارفع صورة واضحة لصنف واحد. سيقارنها النظام بالصور المرجعية المسجلة في الكتالوج.</p>
+    <form asp-action="Match" method="post" enctype="multipart/form-data" class="form-card">
+        @Html.AntiForgeryToken()
+        <label for="category">التصنيف</label>
+        <select id="category" name="category" required>
+            <option value="">اختَر التصنيف أولاً</option>
+            @foreach (var category in ViewBag.Categories as List<string> ?? new List<string>())
+            {
+                <option value="@category">@category</option>
+            }
+        </select>
+        <label for="image">اختار صورة الصنف</label>
+        <input id="image" type="file" name="image" accept="image/*" capture="environment" required />
+        <button class="button primary" type="submit">حلّل الصورة</button>
+    </form>
+    <p class="hint">عدد الأصناف المسجلة ذات الصور: @ViewBag.ProductsCount. المطابقة تتم داخل التصنيف المختار فقط.</p>
+</section>

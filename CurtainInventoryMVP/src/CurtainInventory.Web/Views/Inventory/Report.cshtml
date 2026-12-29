@@ -1,0 +1,8 @@
+@model List<InventorySummary>
+@{ ViewData["Title"] = "تقرير الجرد"; }
+<h1>تقرير الجرد</h1>
+@if (!Model.Any()) { <div class="empty">لا توجد عمليات جرد مؤكدة حتى الآن.</div> }
+else {
+<table><thead><tr><th>الكود</th><th>اسم الصنف</th><th>إجمالي الكمية</th><th>عدد مرات التسجيل</th></tr></thead>
+<tbody>@foreach (var r in Model) { <tr><td>@r.Code</td><td>@r.Name</td><td>@r.TotalQuantity</td><td>@r.CountOperations</td></tr> }</tbody></table>
+}

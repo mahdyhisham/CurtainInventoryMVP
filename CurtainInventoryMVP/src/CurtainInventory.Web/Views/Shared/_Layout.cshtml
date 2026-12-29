@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - جرد إكسسوارات الستائر</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <a class="brand" asp-controller="Home" asp-action="Index">جرد إكسسوارات الستائر</a>
+    <nav>
+        <a asp-controller="Products" asp-action="Index">الأصناف</a>
+        <a asp-controller="Inventory" asp-action="Index">الجرد بالصور</a>
+        <a asp-controller="Inventory" asp-action="Report">التقرير</a>
+    </nav>
+</header>
+<main>
+    @if (TempData["Message"] is string msg) { <div class="notice success">@msg</div> }
+    @if (TempData["Error"] is string err) { <div class="notice error">@err</div> }
+    @RenderBody()
+</main>
+<footer>نسخة أولية محلية — البيانات محفوظة على هذا الكمبيوتر</footer>
+</body>
+</html>

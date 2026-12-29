@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+<section class="hero">
+    <span class="eyebrow">LOCAL INVENTORY SYSTEM</span>
+    <h1>خلّي الجرد أسرع وأسهل</h1>
+    <p>سجّل كتالوج إكسسوارات الستائر، وارفع صورة أثناء الجرد ليقترح النظام أقرب صنف مطابق.</p>
+    <div class="actions">
+        <a class="button primary" asp-controller="Inventory" asp-action="Index">ابدأ الجرد بالصور</a>
+        <a class="button secondary" asp-controller="Products" asp-action="Index">إدارة الأصناف</a>
+    </div>
+</section>
+<div class="cards">
+    <a class="card" asp-controller="Products" asp-action="Index"><h2>📦 الأصناف</h2><p>إضافة الاسم والكود والصورة المرجعية لكل صنف.</p></a>
+    <a class="card" asp-controller="Inventory" asp-action="Index"><h2>📷 الجرد بالصور</h2><p>ارفع صورة واحصل على أقرب النتائج المقترحة.</p></a>
+    <a class="card" asp-controller="Inventory" asp-action="Report"><h2>📊 تقرير الجرد</h2><p>راجع إجمالي الكميات التي تم تأكيدها.</p></a>
+</div>
